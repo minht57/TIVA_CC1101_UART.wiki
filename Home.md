@@ -1,11 +1,10 @@
 **WIRELESS TRANSMISSION WITH RADIO FREQUENCY**
 
-**Introduction**
+# **Introduction**
 
-Today, wireless connection is becoming more and more popular because of the convenience of communicating with remote devices. Radio frequency can penetrate wall of buildings or houses and has long transmit distance (base on frequency). 
 The objective of this project was to send and receive data between MCU and MCU, computer and computer or MCU and computer with no wire. This project  focuses on setting modules and config MCU to comunicate between MCU and CC1101 using buffer to store data. 
 
-**Dependent**
+# **Dependent**
 
 	IDE: Code Composer Studio version 7.3
 	Library: TivaWare C Series 2.1.4.178
@@ -17,15 +16,15 @@ The objective of this project was to send and receive data between MCU and MCU, 
 		Communication: UART/TTL
 		Broadcast power: 1-10 dBm
 	
-**Structure:**
+# **Structure:**
 
 ![](https://sv1.uphinhnhanh.com/images/2018/06/20/image53571.png)
 
 
-**How to build, run the demo and run the tests**
+# **How to build, run the demo and run the tests**
 
 
-A.Config two RFs with the same settings (address, channel)
+## A.Config two RFs with the same settings (address, channel)
 
 Connect CC1101 to USB-TTL (CP2102), make RF entering AT mode
 
@@ -52,7 +51,7 @@ Connect CC1101 to USB-TTL (CP2102), make RF entering AT mode
 6.	AT+Rx: Show all parameter setting.
    For more information, download datasheet 
 
-B.	Config TivaC
+## B.	Config TivaC
 
 ![](https://sv1.uphinhnhanh.com/images/2018/06/20/imaged44be.png)
 
@@ -96,16 +95,16 @@ Some available functions:
 
 
 
-**Result**
+# **Result**
 
 Test with echo program:
 
 
-uint8_t GetData[50];
+        uint8_t GetData[50];
 
 	While(1)
 
-{
+    {
 
         UART_C1101_Read(GetData,6);
 
@@ -115,7 +114,7 @@ uint8_t GetData[50];
 
         SysCtlDelay(SysCtlClockGet()/30);
 
-}
+    }
 
 ![](https://sv1.uphinhnhanh.com/images/2018/06/20/imagecbbf5.png)
 
@@ -123,13 +122,13 @@ Data is received and resent to terminal successfully
 
 If you failed, you could check some things below:
 
-•	Two RFs must have the same setting.
+ •	Two RFs must have the same setting.
 
-•	Connections (Vcc, GND, Tx, Rx).
+ •	Connections (Vcc, GND, Tx, Rx).
 
-•	Code has no bug and correct baudrate with RFs.
+ •	Code has no bug and correct baudrate with RFs.
 
-•	Your lucky :D 
+ •	Your lucky :D 
 
 
 	
