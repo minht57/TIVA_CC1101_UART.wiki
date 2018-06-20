@@ -1,6 +1,6 @@
-**WIRELESS TRANSMISSION WITH RADIO FREQUENCY**
+#**WIRELESS TRANSMISSION WITH RADIO FREQUENCY**
 
-# **Introduction**
+## **Introduction**
 
 The objective of this project was to send and receive data between MCU and MCU, computer and computer or MCU and computer with no wire. This project  focuses on setting modules and config MCU to comunicate between MCU and CC1101 using buffer to store data. 
 
