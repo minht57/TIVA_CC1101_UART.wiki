@@ -16,7 +16,7 @@ The objective of this project was to send and receive data between MCU and MCU, 
 		Communication: UART/TTL
 		Broadcast power: 1-10 dBm
 	
-## **Structure:**
+## **Structure**
 
 ![](https://sv1.uphinhnhanh.com/images/2018/06/20/image53571.png)
 
