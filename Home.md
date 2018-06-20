@@ -4,7 +4,7 @@
 
 The objective of this project was to send and receive data between MCU and MCU, computer and computer or MCU and computer with no wire. This project  focuses on setting modules and config MCU to comunicate between MCU and CC1101 using buffer to store data. 
 
-# **Dependent**
+## **Dependent**
 
 	IDE: Code Composer Studio version 7.3
 	Library: TivaWare C Series 2.1.4.178
@@ -16,15 +16,15 @@ The objective of this project was to send and receive data between MCU and MCU, 
 		Communication: UART/TTL
 		Broadcast power: 1-10 dBm
 	
-# **Structure:**
+## **Structure:**
 
 ![](https://sv1.uphinhnhanh.com/images/2018/06/20/image53571.png)
 
 
-# **How to build, run the demo and run the tests**
+## **How to build, run the demo and run the tests**
 
 
-## A.Config two RFs with the same settings (address, channel)
+### A.Config two RFs with the same settings (address, channel)
 
 Connect CC1101 to USB-TTL (CP2102), make RF entering AT mode
 
@@ -51,7 +51,7 @@ Connect CC1101 to USB-TTL (CP2102), make RF entering AT mode
 6.	AT+Rx: Show all parameter setting.
    For more information, download datasheet 
 
-## B.	Config TivaC
+### B.	Config TivaC
 
 ![](https://sv1.uphinhnhanh.com/images/2018/06/20/imaged44be.png)
 
@@ -95,7 +95,7 @@ Some available functions:
 
 
 
-# **Result**
+## **Result**
 
 Test with echo program:
 
