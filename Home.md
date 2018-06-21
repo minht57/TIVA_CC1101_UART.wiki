@@ -42,7 +42,7 @@ Connect CC1101 to USB-TTL (CP2102), make RF entering AT mode.
 
  ![](https://sv1.uphinhnhanh.com/images/2018/06/20/image8aaac.png)
 
- Tow RF must have the same channel, address, channel and non must be 0.
+ Two RF must have the same channel, address, channel and non must be 0.
 
  Using these command:
 1.	AT : test the mode, exp: will reply OK if correct.
