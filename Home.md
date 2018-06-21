@@ -27,17 +27,18 @@ The objective of this project was to send and receive data between MCU and MCU, 
 ### A. Config two RFs 
 Connect CC1101 to USB-TTL (CP2102), make RF entering AT mode.
 
-          SET (RF) -- GND (USB)
-          TX (RF) -- RX (USB)
-          RX (RF) -- TX (USB)
+          |     C1101 |         | CP2102    | 
+          |     SET   |   --    | GND       |  
+          |     TX    |   --    | RX        | 
+          |     RX    |   --    | TX        |
 
 ![](https://sv1.uphinhnhanh.com/images/2018/06/20/image7e812.png)
 
 
         
- Checking driver software in Device Manager (Window + X and press M), if missing, get driver at here.
+ Checking driver software in Device Manager (Window + X and press M), if missing, get driver at [here](https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers).
         
- Open Hercules  and setting up as the picture below. Note: Serial name can get in Device Manager.
+ Open [Hercules](https://www.hw-group.com/software/hercules-setup-utility) and setting up as the picture below. Note: Serial name can get in Device Manager.
 
  ![](https://sv1.uphinhnhanh.com/images/2018/06/20/image8aaac.png)
 
@@ -50,7 +51,7 @@ Connect CC1101 to USB-TTL (CP2102), make RF entering AT mode.
 4.	AT+Cxxx: change channel, from 001 to 127. Default is 001 (suggest to use 1 ~ 100 for stable performance).
 5.	AT+Px: set wireless power, x is from 1 to 8, base on distance. Default is 8
 6.	AT+Rx: show all parameter setting.
-   For more information, download datasheet .
+   For more information, download [datasheet](https://github.com/PIFClub/TIVAC123_CC1101/tree/master/TIVA_CC1101_UART/~Docs).
 
 ### B.	Setting TivaC
 
@@ -62,12 +63,12 @@ Download source code.
 Creating new project and move necessary files because not matching location of Tivaware driverlib and compiler can make some issues.
 
  Connect TivaC and RF carefully and connect TivaC to computer.
-
-          |   TIVA C   |        |  MODULE CC1101 |
-          |         3v3|------->|VCC             |
-          |         GND|------->|GND             | 
-          |         PB0|------->|TXD             |
-          |         PB1|------->|RXD             |
+## ## 
+          |   TIVA C   |       |  MODULE CC1101 |
+          |         3v3|-------|VCC             |
+          |         GND|-------|GND             | 
+          |         PB0|-------|TXD             |
+          |         PB1|-------|RXD             |
  
 
 If TivaC in send mode: uncomment this line.
@@ -96,25 +97,21 @@ Some available functions:
 Test with echo program:
 
 
- uint8_t GetData[50];
 
-	While(1)
 
-    {
+     uint8_t GetData[50];
 
-        UART_C1101_Read(GetData,6);
+     While(1)
+       {
+          UART_C1101_Read(GetData,6);
+          SysCtlDelay(SysCtlClockGet()/30);
+          UART_C1101_WriteCMD(GetData);
+          SysCtlDelay(SysCtlClockGet()/30);
+       }
 
-        SysCtlDelay(SysCtlClockGet()/30);
+![](https://sv1.uphinhnhanh.com/images/2018/06/21/image.png)
 
-        UART_C1101_WriteCMD(GetData);
-
-        SysCtlDelay(SysCtlClockGet()/30);
-
-    }
-
-![](https://sv1.uphinhnhanh.com/images/2018/06/20/imagecbbf5.png)
-
-Data is received and resent to terminal successfully
+Data is received and resent to terminal successfully.
 
 If you failed, you could check some things below:
 
