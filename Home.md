@@ -109,7 +109,7 @@ Test with echo program:
           SysCtlDelay(SysCtlClockGet()/30);
        }
 
-![](https://sv1.uphinhnhanh.com/images/2018/06/21/image.png)
+![](http://www.upsieutoc.com/image/4ajpMO)
 
 Data is received and resent to terminal successfully.
 
